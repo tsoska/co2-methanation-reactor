@@ -1,0 +1,18 @@
+{
+  "coolant_min_K": 440.0,
+  "coolant_max_K": 470.0,
+  "initial_step_K": 10.0,
+  "min_step_K": 0.5,
+  "chunk_s": 25.0,
+  "window_s": 20.0,
+  "min_time_s": 75.0,
+  "max_time_s": 600.0,
+  "T_tolerance_K": 0.02,
+  "C_atol_mol_m3": 0.00001,
+  "C_rtol": 0.0001,
+  "consecutive_windows": 2,
+  "refine_delta_T_K": 30.0,
+  "refine_delta_X": 0.05,
+  "branch_difference_K": 1.0,
+  "max_cases": 250
+}

@@ -1,0 +1,9 @@
+[project]
+name = "methanation-reactor-research"
+version = "0.1.0"
+description = "Transient 1D and axisymmetric 2D packed-bed CO2 methanation research solver"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "openpyxl>=3.1"]
+
+[dependency-groups]
+dev = ["pytest>=8"]

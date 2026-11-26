@@ -1,0 +1,23 @@
+{
+  "coolant_K": 430,
+  "chunk_s": 25,
+  "window_s": 20,
+  "min_time_s": 75,
+  "max_time_s": 600,
+  "T_tolerance_K": 0.02,
+  "C_atol_mol_m3": 1e-05,
+  "C_rtol": 0.0001,
+  "consecutive_windows": 2,
+  "baseline_mol_s": 0.04713,
+  "pressure_bar": 10,
+  "feed_temperature_K": 573.15,
+  "lengths_m": [
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35
+  ],
+  "diameter_m": 0.025,
+  "reference_length_m": 0.25
+}

@@ -1,0 +1,10 @@
+{
+  "base_config": "pseudohomogeneous_1d.json",
+  "parameter": "tolerance_factor",
+  "values": [
+    100,
+    10,
+    1
+  ],
+  "output_directory": "results/time_1d"
+}

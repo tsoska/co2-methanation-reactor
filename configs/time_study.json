@@ -1,0 +1,15 @@
+{
+  "base_config": "baseline.json",
+  "study": {
+    "parameter": "time.tolerance_factor",
+    "values": [
+      1,
+      0.3,
+      0.1
+    ]
+  },
+  "output": {
+    "directory": "results/time_convergence",
+    "basename": "convergence"
+  }
+}

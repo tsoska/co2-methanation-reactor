@@ -1,0 +1,12 @@
+{
+  "base_config": "baseline.json",
+  "study": {
+    "parameter": "reactor.Nz",
+    "values": [8, 12, 16]
+  },
+  "reuse_simulation": "results/baseline/transient_reactor.npz",
+  "output": {
+    "directory": "results/axial_convergence_5s",
+    "basename": "convergence"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "base_config": "pseudohomogeneous_1d.json",
+  "parameter": "max_step_s",
+  "values": [
+    0.2,
+    0.1,
+    0.05
+  ],
+  "output_directory": "results/step_1d"
+}

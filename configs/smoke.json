@@ -1,0 +1,7 @@
+{
+  "reactor": {"Nz": 2, "Nr": 2, "radial_stretch_power": 1.0},
+  "pellet": {"shells": 4, "film_mass_transfer": false},
+  "boundary": {"inlet_flow_mode": "fixed_molar_flow", "outlet_pressure_bar": null},
+  "time": {"t_end_s": 0.0002, "outputs": 3, "rtol": 1e-5, "atol": 1e-7, "max_step_s": null},
+  "output": {"directory": "results/smoke", "basename": "transient_smoke"}
+}

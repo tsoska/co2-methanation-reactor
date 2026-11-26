@@ -1,0 +1,12 @@
+{
+  "base_config": "pseudohomogeneous_1d.json",
+  "parameter": "Nz",
+  "values": [
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "output_directory": "results/axial_1d"
+}

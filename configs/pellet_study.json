@@ -1,0 +1,16 @@
+{
+  "base_config": "baseline.json",
+  "study": {
+    "parameter": "pellet.shells",
+    "values": [
+      4,
+      6,
+      8,
+      12
+    ]
+  },
+  "output": {
+    "directory": "results/pellet_convergence",
+    "basename": "convergence"
+  }
+}

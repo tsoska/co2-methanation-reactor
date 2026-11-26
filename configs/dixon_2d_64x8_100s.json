@@ -1,0 +1,66 @@
+{
+  "reactor": {
+    "Nz": 64,
+    "Nr": 8,
+    "radial_stretch_power": 1.0,
+    "length_m": 0.25,
+    "diameter_m": 0.025,
+    "bed_porosity": 0.4,
+    "particle_diameter_m": 0.003
+  },
+  "feed": {
+    "pressure_bar": 10.0,
+    "temperature_K": 573.15,
+    "total_molar_flow_mol_s": 0.04713,
+    "mole_fractions": {
+      "CO2": 0.2,
+      "H2": 0.8,
+      "CH4": 0.0,
+      "H2O": 0.0,
+      "N2": 0.0
+    }
+  },
+  "cooling": {
+    "temperature_K": 430.0,
+    "wall_heat_transfer_W_m2_K": 406.2
+  },
+  "pellet": {
+    "shells": 6,
+    "film_mass_transfer": false,
+    "effective_diffusivity_m2_s": 1e-07,
+    "gas_solid_mass_transfer_m_s": 0.002
+  },
+  "thermal": {
+    "initial_solid_temperature_K": 573.15,
+    "gas_solid_heat_transfer_W_m3_K": 100000.0
+  },
+  "kinetics": {
+    "model": "koschany_lhhw",
+    "catalyst_density_kg_m3": 1244.0,
+    "reversible": true
+  },
+  "boundary": {
+    "inlet_flow_mode": "fixed_molar_flow",
+    "outlet_pressure_bar": null
+  },
+  "time": {
+    "t_end_s": 100.0,
+    "outputs": 81,
+    "rtol": 1e-07,
+    "atol": 1e-09,
+    "max_step_s": 1.0,
+    "method": "Radau",
+    "pressure_atol_Pa": 0.0001
+  },
+  "output": {
+    "directory": "results/dixon_2d_64x8_100s",
+    "basename": "reactor_2d"
+  },
+  "model": "pseudohomogeneous_2d_integral_thiele",
+  "transport": {
+    "axial_species_diffusivity_m2_s": 2e-05,
+    "radial_species_diffusivity_m2_s": 2e-05,
+    "axial_thermal_conductivity_W_m_K": 0.55,
+    "radial_thermal_conductivity_W_m_K": 2.0
+  }
+}

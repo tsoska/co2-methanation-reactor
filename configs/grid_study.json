@@ -1,0 +1,16 @@
+{
+  "base_config": "baseline.json",
+  "study": {
+    "parameter": "reactor.Nz",
+    "values": [
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "output": {
+    "directory": "results/axial_convergence",
+    "basename": "convergence"
+  }
+}

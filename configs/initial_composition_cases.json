@@ -1,0 +1,50 @@
+{
+  "coolant_K": 430,
+  "chunk_s": 25,
+  "window_s": 20,
+  "min_time_s": 75,
+  "max_time_s": 600,
+  "T_tolerance_K": 0.02,
+  "C_atol_mol_m3": 1e-05,
+  "C_rtol": 0.0001,
+  "consecutive_windows": 2,
+  "pressure_bar": 10,
+  "molar_flow_mol_s": 0.04713,
+  "cases": [
+  {
+    "name": "H2_CO2_3",
+    "initial_mole_fractions": {
+      "CO2": 0.25,
+      "H2": 0.75
+    }
+  },
+  {
+    "name": "H2_CO2_3.5",
+    "initial_mole_fractions": {
+      "CO2": 0.2222222222222222,
+      "H2": 0.7777777777777778
+    }
+  },
+  {
+    "name": "H2_CO2_4_baseline",
+    "initial_mole_fractions": {
+      "CO2": 0.2,
+      "H2": 0.8
+    }
+  },
+  {
+    "name": "H2_CO2_4.5",
+    "initial_mole_fractions": {
+      "CO2": 0.1818181818181818,
+      "H2": 0.8181818181818182
+    }
+  },
+  {
+    "name": "H2_CO2_5",
+    "initial_mole_fractions": {
+      "CO2": 0.1666666666666667,
+      "H2": 0.8333333333333333
+    }
+  }
+]
+}

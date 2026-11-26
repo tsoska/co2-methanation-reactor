@@ -1,0 +1,22 @@
+{
+  "reference": "Bremer (2020), dissertation, Table 3.2, Appendix A.4, Eqs. (3.36),(3.39),(3.40),(A.18),(A.17)",
+  "purpose": "transport-limit SCREEN ONLY, NOT quantitative validation",
+  "F_in_mol_s_ideal_gas": 0.06297445783869524,
+  "rho_in_kg_m3": 2.0876482498623243,
+  "M_feed_kg_mol": 0.010414604,
+  "coolant_side_heat_transfer_W_m2K_published": 500.0,
+  "gas_to_coolant_inner_basis_h_upper_bound_W_m2K": 568.8840521907962,
+  "lambda_r_convective_contribution_only_at_inlet_W_mK": 1.3001366738434867,
+  "radial_D_convective_contribution_only_at_inlet_m2_s": 0.00025,
+  "pellet_Deff_upper_limit_at_550K_m2_s": 2.5719663456533035e-07,
+  "published_expected_total_coolant_duty_kW": 1.7,
+  "unresolved": [
+    "published gas-to-wall heat transfer resistance alpha_w, state-dependent",
+    "static/radiative bed contribution lambda_cond,r and dynamic gas properties",
+    "molecular contribution to pellet diffusion and true temperature dependence",
+    "full matching of Bremer Thiele/equilibrium reference closure",
+    "published solid heat capacity 1107 J/kg/K; current installed 2D defaults 500 J/kg/K",
+    "Eisfeld-Schnitzlein pressure versus current local Ergun/Darcy-Forchheimer",
+    "axial upwind numerical dispersion matching requires approximately 416-500 cells"
+  ]
+}

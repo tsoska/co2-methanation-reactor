@@ -1,0 +1,59 @@
+{
+  "reactor": {
+    "Nz": 8,
+    "Nr": 12,
+    "radial_stretch_power": 2.0,
+    "length_m": 2.0,
+    "diameter_m": 0.025,
+    "bed_porosity": 0.42,
+    "particle_diameter_m": 0.002
+  },
+  "feed": {
+    "pressure_bar": 20.0,
+    "temperature_K": 550.0,
+    "total_molar_flow_mol_s": 0.2,
+    "mole_fractions": {
+      "CO2": 0.2,
+      "H2": 0.78,
+      "CH4": 0.0,
+      "H2O": 0.0,
+      "N2": 0.02
+    }
+  },
+  "cooling": {
+    "temperature_K": 500.0,
+    "wall_heat_transfer_W_m2_K": 350.0
+  },
+  "pellet": {
+    "shells": 6,
+    "film_mass_transfer": true,
+    "effective_diffusivity_m2_s": 1e-07,
+    "gas_solid_mass_transfer_m_s": 0.002
+  },
+  "thermal": {
+    "initial_solid_temperature_K": 550.0,
+    "gas_solid_heat_transfer_W_m3_K": 100000.0
+  },
+  "kinetics": {
+    "catalyst_density_kg_m3": 1244.0,
+    "k0_mol_per_m3_s_atm_order": 18000.0,
+    "activation_energy_J_mol": 70000.0,
+    "reaction_order": 0.15,
+    "reversible": true
+  },
+  "boundary": {
+    "inlet_flow_mode": "fixed_molar_flow",
+    "outlet_pressure_bar": null
+  },
+  "time": {
+    "t_end_s": 5.0,
+    "outputs": 81,
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "max_step_s": null
+  },
+  "output": {
+    "directory": "results/baseline",
+    "basename": "transient_reactor"
+  }
+}

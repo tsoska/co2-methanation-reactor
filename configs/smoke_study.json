@@ -1,0 +1,14 @@
+{
+  "base_config": "smoke.json",
+  "study": {
+    "parameter": "reactor.Nz",
+    "values": [
+      2,
+      3
+    ]
+  },
+  "output": {
+    "directory": "results/smoke_axial_study",
+    "basename": "convergence"
+  }
+}

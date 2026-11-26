@@ -1,0 +1,75 @@
+{
+  "reactor": {
+    "Nz": 64,
+    "Nr": 16,
+    "radial_stretch_power": 1.0,
+    "length_m": 2.5,
+    "diameter_m": 0.02,
+    "bed_porosity": 0.4,
+    "particle_diameter_m": 0.002
+  },
+  "feed": {
+    "pressure_bar": 5.0,
+    "temperature_K": 300.0,
+    "total_molar_flow_mol_s": 0.06297445783869524,
+    "mole_fractions": {
+      "CO2": 0.2,
+      "H2": 0.8,
+      "CH4": 0.0,
+      "H2O": 0.0,
+      "N2": 0.0
+    }
+  },
+  "cooling": {
+    "temperature_K": 550,
+    "wall_heat_transfer_W_m2_K": 568.8840521907962
+  },
+  "pellet": {
+    "shells": 6,
+    "film_mass_transfer": false,
+    "effective_diffusivity_m2_s": 2.5719663456533035e-07,
+    "gas_solid_mass_transfer_m_s": 0.002
+  },
+  "thermal": {
+    "initial_solid_temperature_K": 300.0,
+    "gas_solid_heat_transfer_W_m3_K": 100000.0
+  },
+  "kinetics": {
+    "model": "koschany_lhhw",
+    "catalyst_density_kg_m3": 2355.2,
+    "reversible": true,
+    "reference_temperature_K": 555.0,
+    "k_ref_mol_gcat_s_bar": 0.000346,
+    "activation_energy_J_mol": 77500.0,
+    "K_OH_ref_bar_mhalf": 0.5,
+    "K_H2_ref_bar_mhalf": 0.44,
+    "K_mix_ref_bar_mhalf": 0.88,
+    "adsorption_OH_J_mol": 22400.0,
+    "adsorption_H2_J_mol": -6200.0,
+    "adsorption_mix_J_mol": -10000.0
+  },
+  "boundary": {
+    "inlet_flow_mode": "fixed_molar_flow",
+    "outlet_pressure_bar": null
+  },
+  "time": {
+    "t_end_s": 300.0,
+    "outputs": 151,
+    "rtol": 1e-07,
+    "atol": 1e-09,
+    "max_step_s": 1.0,
+    "method": "Radau",
+    "pressure_atol_Pa": 0.0001
+  },
+  "output": {
+    "directory": "results/comparison_1d_2d/reference/2d",
+    "basename": "reactor_2d"
+  },
+  "model": "pseudohomogeneous_2d_integral_thiele",
+  "transport": {
+    "axial_species_diffusivity_m2_s": 0.0,
+    "radial_species_diffusivity_m2_s": 0.00025,
+    "axial_thermal_conductivity_W_m_K": 0.0,
+    "radial_thermal_conductivity_W_m_K": 1.3001366738434867
+  }
+}

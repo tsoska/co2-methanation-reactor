@@ -1,0 +1,12 @@
+{
+  "pressures_bar": [5, 7.5, 10, 15, 20],
+  "coolant_K": 430,
+  "chunk_s": 25,
+  "window_s": 20,
+  "min_time_s": 75,
+  "max_time_s": 600,
+  "T_tolerance_K": 0.02,
+  "C_atol_mol_m3": 0.00001,
+  "C_rtol": 0.0001,
+  "consecutive_windows": 2
+}

@@ -1,0 +1,14 @@
+{
+  "base_config": "smoke.json",
+  "study": {
+    "parameter": "reactor.Nr",
+    "values": [
+      2,
+      3
+    ]
+  },
+  "output": {
+    "directory": "results/smoke_radial_study",
+    "basename": "convergence"
+  }
+}

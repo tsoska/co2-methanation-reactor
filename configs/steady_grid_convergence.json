@@ -1,0 +1,22 @@
+{
+  "Nz_values": [128, 256, 512],
+  "physical": {
+    "length_m": 0.25,
+    "diameter_m": 0.025,
+    "molar_flow_mol_s": 0.04713,
+    "pressure_bar": 10.0,
+    "feed_temperature_K": 573.15,
+    "coolant_K": 470.0
+  },
+  "solver": {"rtol": 1e-8, "atol": 1e-10, "max_step_s": 0.5},
+  "settling": {
+    "chunk_s": 25,
+    "window_s": 20,
+    "min_time_s": 100,
+    "max_time_s": 1000,
+    "T_tolerance_K": 0.005,
+    "C_atol_mol_m3": 1e-6,
+    "C_rtol": 1e-5,
+    "consecutive_windows": 2
+  }
+}

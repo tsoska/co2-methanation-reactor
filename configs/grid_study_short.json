@@ -1,0 +1,15 @@
+{
+  "base_config": "baseline_short_0p1s.json",
+  "study": {
+    "parameter": "reactor.Nz",
+    "values": [
+      4,
+      6,
+      8
+    ]
+  },
+  "output": {
+    "directory": "results/axial_convergence_short",
+    "basename": "convergence"
+  }
+}

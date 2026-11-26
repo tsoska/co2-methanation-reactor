@@ -1,0 +1,50 @@
+{
+  "description": "Matched axial-transport sensitivity study based on simplified Bremer screening; local gas properties retained; not published-case validation",
+  "U_1d_W_m2_K": 249.03176301886802,
+  "hw_2d_W_m2_K": 568.8840521907962,
+  "lambda_r_W_m_K": 1.3001366738434867,
+  "axial_species_diffusivity_m2_s": 0.0,
+  "axial_thermal_conductivity_W_m_K": 0.0,
+  "cases": [
+    {
+      "name": "reference",
+      "coolant_K": 550,
+      "flow_multiplier": 1,
+      "flow_mol_s": 0.06297445783869524,
+      "1d": "configs/comparison_1d_2d/reference_1d.json",
+      "2d": "configs/comparison_1d_2d/reference_2d.json"
+    },
+    {
+      "name": "coolant_530K",
+      "coolant_K": 530,
+      "flow_multiplier": 1,
+      "flow_mol_s": 0.06297445783869524,
+      "1d": "configs/comparison_1d_2d/coolant_530K_1d.json",
+      "2d": "configs/comparison_1d_2d/coolant_530K_2d.json"
+    },
+    {
+      "name": "coolant_570K",
+      "coolant_K": 570,
+      "flow_multiplier": 1,
+      "flow_mol_s": 0.06297445783869524,
+      "1d": "configs/comparison_1d_2d/coolant_570K_1d.json",
+      "2d": "configs/comparison_1d_2d/coolant_570K_2d.json"
+    },
+    {
+      "name": "flow_080",
+      "coolant_K": 550,
+      "flow_multiplier": 0.8,
+      "flow_mol_s": 0.05037956627095619,
+      "1d": "configs/comparison_1d_2d/flow_080_1d.json",
+      "2d": "configs/comparison_1d_2d/flow_080_2d.json"
+    },
+    {
+      "name": "flow_120",
+      "coolant_K": 550,
+      "flow_multiplier": 1.2,
+      "flow_mol_s": 0.07556934940643428,
+      "1d": "configs/comparison_1d_2d/flow_120_1d.json",
+      "2d": "configs/comparison_1d_2d/flow_120_2d.json"
+    }
+  ]
+}

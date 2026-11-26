@@ -1,0 +1,16 @@
+{
+  "base_config": "baseline.json",
+  "study": {
+    "parameter": "reactor.Nr",
+    "values": [
+      6,
+      12,
+      18,
+      24
+    ]
+  },
+  "output": {
+    "directory": "results/radial_convergence",
+    "basename": "convergence"
+  }
+}
