@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-12",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "tests_passed": 9,
+  "full_reference": {
+    "nfev": 5496,
+    "njev": 226,
+    "nlu": 878,
+    "seconds": 231.58233298499994,
+    "T_max_final_K": 1064.1030867964566,
+    "CO2_boundary_deficit_final": 0.734720953027823,
+    "min_concentration_mol_m3": -3.560426447854214e-20,
+    "max_radial_pressure_deviation_relative": 1.83359385133432e-07,
+    "flow_closure": "local_eos_vector_ergun_2d",
+    "integration_coordinates": "p_minus_pout, C_CO2, C_CH4, C_H2O, C_N2, T (H2 slot stores pressure)",
+    "max_mass_balance_residual_kg_s": 5.929230630780102e-20,
+    "max_energy_balance_residual_W": 2.4488412353238613e-13
+  },
+  "final_local_pressure_range_bar": [
+    9.99223743527276,
+    10.001181584055853
+  ],
+  "previous_max_radial_pressure_deviation_relative": 0.42802629704082096,
+  "old_Tmax_C": 798.8183528314245,
+  "new_Tmax_C": 790.9530867964567,
+  "tight_tolerance_check_16x4": {
+    "T_K": 0.00028594703962880885,
+    "C_mol_m3": 0.0002542159773355479,
+    "CO2_boundary_deficit": 5.829883071850617e-07,
+    "local_pressure_Pa": 4.324840847402811e-05
+  },
+  "limitations": [
+    "Not a grid-convergence study",
+    "No experimental validation",
+    "Wall heat-transfer coefficient is not the 1D overall U",
+    "Constant inlet viscosity and quasi-steady isotropic Ergun closure",
+    "Uniform inlet flux, not a common-pressure inlet plenum",
+    "High-temperature kinetics and transport assumptions still need validation"
+  ],
+  "source_sha256": {
+    "run_project.py": "9095495639b8252dfbcc232a683920312e3e34f6ed17f474e8ce10ef9b92aab6",
+    "src/workflows/pseudohomogeneous_2d.py": "3d45c167cc2a83455260b8b4a9d4763578012ea0d93be9ba5b53f00c6de89d14",
+    "src/workflows/pressure_flow_2d.py": "2f9f0555c89b6f7ca64284161b38e821526aebff962ac7f85331e2899dcecca8",
+    "src/workflows/pressure_coordinates_2d.py": "de0dcffcb9715d45b966d54218c630d86f58e9634bfa349fe1c90611b1b32c69",
+    "configs/koschany_2d.json": "dd2e36ad2fa8181be8d12da6799d0da9a491f2699fdc8c529930829d04b80f5e",
+    "configs/koschany_2d_smoke.json": "8b0e9a230cc2f9524e4cdb9cd67207a679b8fbfb7d9b3e77e77360839ced7519",
+    "tests/test_pseudohomogeneous_2d.py": "2c8f95c28861a77886d57958008e0684419a93cd8be1cfcf5204c55fc9f307e2",
+    "tests/test_pressure_flow_2d.py": "62720ae4b39c025de4f386d71f0d42e48dc02c73dab9c45a61e729d19c3e29e4",
+    "docs/PSEUDOHOMOGENEOUS_2D_PATCH.md": "ba687d5e9a9a933b807fd7da2456639921913246329aee124306996460305e43"
+  }
+}

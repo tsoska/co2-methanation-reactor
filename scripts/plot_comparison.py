@@ -4,7 +4,7 @@ import csv
 import matplotlib.pyplot as plt
 import numpy as np
 
-root = Path(__file__).resolve().parents[1] / 'results' / 'comparison_430K'
+root = Path(__file__).resolve().parent / 'results' / 'comparison_430K'
 pseudo = np.load(root/'reactor_1d.npz')
 hetero = np.load(root/'heterogeneous_430K.npz')
 fig, axes = plt.subplots(2, 2, figsize=(10, 7), constrained_layout=True)

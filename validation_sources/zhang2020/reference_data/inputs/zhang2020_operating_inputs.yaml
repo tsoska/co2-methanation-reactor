@@ -1,0 +1,24 @@
+source: Zhang et al. (2020)
+benchmark_case: fixed-bed CO2 methanation
+
+operating_conditions:
+  pressure_absolute_MPa: 0.6
+  pressure_gauge_MPa: 0.5
+  inlet_temperature_K: 473.15
+  initial_bed_temperature_K: 473.15
+  wall_or_coolant_temperature_K: 473.15
+  feed_ratio_H2_to_CO2: 4.0
+  nitrogen_fraction_vol_percent: 5.0
+  GHSV_h_inv: 3248
+
+inlet_mole_fraction_basis:
+  H2: 0.759
+  CO2: 0.191
+  N2: 0.050
+  CH4: 0.000
+  H2O: 0.000
+
+domain_notes:
+  axial_bed_domain_m: 1.5
+  radial_model_domain_m: 0.03
+  note: Authors discuss a 30 mm radial model region including bed/tube/coolant representation.

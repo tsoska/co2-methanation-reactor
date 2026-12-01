@@ -47,9 +47,9 @@
   "time": {
     "t_end_s": 100.0,
     "outputs": 81,
-    "rtol": 1e-07,
-    "atol": 1e-09,
-    "max_step_s": 1.0
+    "rtol": 1e-05,
+    "atol": 1e-06,
+    "max_step_s": 2.0
   },
   "output": {
     "directory": "results/koschany_1d_reference_case",

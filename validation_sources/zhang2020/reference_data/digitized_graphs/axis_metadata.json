@@ -1,0 +1,37 @@
+{
+  "dataset_scope": "Digitized benchmark values from Zhang et al. (2020) used for model validation.",
+  "dataset_conventions": {
+    "temperature_unit": "K",
+    "axial_coordinate_unit": "m",
+    "radial_coordinate_unit": "m",
+    "conversion_unit": "%",
+    "curve_labels": {
+      "gas": "gas-phase temperature profile",
+      "catalyst": "catalyst/bed temperature profile"
+    }
+  },
+  "zhang2020_fig6_central_axis_temperature": {
+    "source": "Zhang et al. (2020), Fig. 6",
+    "csv_file": "zhang2020_fig6_central_axis_temperature_values.csv",
+    "x_axis": {
+      "name": "axial coordinate z",
+      "unit": "m",
+      "min": 0.0,
+      "max": 1.5
+    },
+    "y_axis": {
+      "name": "temperature",
+      "unit": "K",
+      "min": 473.0,
+      "max": 1473.0
+    },
+    "subplot_models": ["MODEL_A", "MODEL_B", "MODEL_C"],
+    "curves": ["gas", "catalyst"],
+    "notes": "CSV contains clean value pairs for each subplot model and curve."
+  },
+  "unavailable_digitized_datasets": {
+    "zhang2020_fig7_radial_temperature_hotspot": "not provided in current folder",
+    "zhang2020_fig11_carbon_conversion": "not provided in current folder",
+    "zhang2020_fig12_adiabatic_radial_temperature": "not provided in current folder"
+  }
+}

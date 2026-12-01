@@ -1,0 +1,46 @@
+units_and_conventions:
+  R_gas_J_mol_K: 8.314462618
+  pressure_for_zhang_models: partial pressures P_i are in MPa as printed in Zhang et al. 2020.
+  warning: Model A/B rates are mol/(g_cat*s). Model C is printed as mol/(g_cat*h). Convert to mol/(m^3_bed*s) before coupling to PDEs.
+zhang2020_rate_models_from_text:
+  Model_A:
+    units: mol/(g_cat*s)
+    equation: >
+      R_CO2 = [k1 * P_H2^0.5 * P_CO2^0.5 / (1 + K_OH*(P_H2O/P_H2^0.5) + K_H2*P_H2^0.5 + K_mix*P_CO2^0.5)] *
+      [1 - (P_CH4*P_H2O^2)/(P_H2^4*P_CO2*K_eq)]
+    k1: "3.46e-4 * exp((77500/R)*(1/555 - 1/T))"
+    K_OH: "0.5 * exp((22400/R)*(1/555 - 1/T))"
+    K_H2: "0.44 * exp((-6200/R)*(1/555 - 1/T))"
+    K_mix: "0.88 * exp((-10000/R)*(1/555 - 1/T))"
+    K_eq: "exp(4400/T - 4.036)"
+    author_scaling_in_simulation: "raw rate was multiplied by 1/8 for the reactor-scale Model A comparison"
+  Model_B:
+    units: mol/(g_cat*s)
+    equation: >
+      R_CO2 = [k * P_H2^0.31 * P_CO2^0.16 / (1 + K_OH*(P_H2O/P_H2^0.5))] *
+      [1 - (P_CH4*P_H2O^2)/(P_H2^4*P_CO2*K_eq)]
+    k: "6.41e-5 * exp((93600/R)*(1/555 - 1/T))"
+    K_OH: "0.62 * exp((64300/R)*(1/555 - 1/T))"
+    K_eq: "137 * T^-3.998 * exp(158700/(R*T))"
+    comparison_temperature_note: "For the boundary-condition comparison, gas temperature in the kinetic model was set to 623 K."
+  Model_C:
+    units: mol/(g_cat*h)
+    equation: "R_CO2 = k * P_CO2/(1 + 270*P_CO2)"
+    k: "1.36e2 * exp(-2.28e4/(R*T))"
+    author_scaling_in_simulation: "rate magnitude was multiplied by 1/40 in the comparison because raw Model C rates were extremely large"
+bremer2016_xu_froment_parameters_table_2_raw:
+  note: "Pre-exponential factors contain multiplier 1.225, per Bremer table caption. Values transcribed from pdftotext layout; verify against source table before production."
+  adsorption_parameters_Aa:
+    CH4: {Aa: "8.15e-4", units: "bar^-1", DeltaH_kJ_mol: -38.28}
+    CO:  {Aa: "10.08e-5", units: "bar^-1", DeltaH_kJ_mol: -70.65}
+    H2O: {Aa: "2.17e5", units: "dimensionless/see Xu-Froment", DeltaH_kJ_mol: 88.68}
+    H2:  {Aa: "7.50e-9", units: "bar^-1", DeltaH_kJ_mol: -82.90}
+  reaction_parameters_Ab:
+    reaction_1: {Ab: "5.176e15", units: "kmol*bar^0.5/(kg_cat*h)", E_kJ_mol: 240.10}
+    reaction_2: {Ab: "2.395e6", units: "kmol/(kg_cat*h*bar)", E_kJ_mol: 67.13}
+    reaction_3: {Ab: "1.250e15", units: "kmol*bar^0.5/(kg_cat*h)", E_kJ_mol: 243.90}
+  reactions_from_text:
+    r1: "b1(T)/p_H2^2.5 * (p_CH4*p_H2O - p_H2^3*p_CO/K1(T)) / DEN(T)^2"
+    r2: "b2(T)/p_H2 * (p_CO*p_H2O - p_H2*p_CO2/K2(T)) / DEN(T)^2"
+    r3: "b3(T)/p_H2^3.5 * (p_CH4*p_H2O^2 - p_H2^4*p_CO2/K3(T)) / DEN(T)^2"
+    DEN: "1 + a_CO*p_CO + a_H2*p_H2 + a_CH4*p_CH4 + a_H2O*p_H2O/p_H2"

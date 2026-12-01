@@ -20,14 +20,17 @@ The default 1D and 2D workflows use different axial heat-transport closures. An 
 
 ## Quick start
 
-Requires Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). From the repository root:
+Requires Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
 
-```bash
+After extracting the ZIP, open PowerShell in the folder containing the extracted `methanation_reactor` directory:
+
+```powershell
+cd .\methanation_reactor
 uv sync --locked
-uv run python run_project.py --help
-uv run python run_project.py simulate-1d --config configs/example_1d.json
-uv run python run_project.py simulate-2d --config configs/example_2d.json
+uv run python run_project.py reactor --config configs/reactor.json
 ```
+
+Set `dimension` in `configs/reactor.json` to `"1d"` or `"2d"`. Shared inputs (including feed, kinetics and geometry) are specified once. The selected entry under `profiles` supplies the model-specific settings and overrides shared values by key. The supplied profiles reproduce the two original example cases, including their individual grids, transport closures, time settings and output paths. For a one-off selection, append `--dimension 2d`. Existing single-model JSON files also work with the `reactor` command.
 
 The two example configurations deliberately use small grids and short integration intervals. They demonstrate the interface and output format, not grid-converged or steady-state results. Outputs are written under `results/`, which is ignored by Git.
 
@@ -69,16 +72,17 @@ The regression suite includes analytical pellet and cylindrical conduction check
 | `verification/` | Analytical benchmarks, conservative projection and historical regression fixtures |
 | `settings/` | Additional workflow settings |
 | `examples/` | Small reproducible simulation outputs |
+| `archive/` | Historical scripts, development notes and the original transient README |
 | `docs/` | Model, usage, verification and references |
-| `reports/` | Thesis progress reports (pending) |
+| `reports/` | Four thesis progress reports (PDF) |
 | `validation_sources/` | Notes on optional external benchmark data |
 
 ## Scientific context and limitations
 
 The model uses simplified porous-medium flow and approximate pellet-scale transport, rather than resolving the pore geometry or momentum inertia. The current simulations assume negligible external mass-transfer resistance for the pseudo-homogeneous pathways. Catalyst deactivation is not part of the demonstrated workflows. Temperature-dependent transport parameters and kinetic extrapolation require further evaluation. Discrete conservation and numerical convergence do not establish experimental validity.
 
-The Bremer-inspired configurations are transport-limit screening cases, not exact reproductions of the published model. Optional Zhang et al. (2020) validation data are not included pending confirmation of redistribution rights. See [references and correlation provenance](docs/references.md).
+The Bremer-inspired configurations are transport-limit screening cases, not exact reproductions of the published model. This working copy retains the optional Zhang et al. (2020) data under `validation_sources/zhang2020/`. See [references and correlation provenance](docs/references.md).
 
 ## Project status
 
-The research is ongoing. Thesis reports and third-party data are not yet included. Public distribution is subject to supervisor approval, applicable authorship and AI-assistance disclosure requirements, and confirmation of third-party data permissions. No open-source license has been assigned.
+The research is ongoing. Public distribution is subject to supervisor approval, applicable authorship and AI-assistance disclosure requirements, and confirmation of third-party data permissions. No open-source license has been assigned.

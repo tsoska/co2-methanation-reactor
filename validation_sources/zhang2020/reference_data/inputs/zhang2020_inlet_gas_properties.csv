@@ -1,0 +1,2 @@
+location,density_kg_m3,velocity_m_s,temperature_K,x_CH4,x_H2O,x_CO2,x_H2,x_N2
+inlet,1.733,0.368,473.150,0.000,0.000,0.191,0.759,0.050

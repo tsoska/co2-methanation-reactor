@@ -1,0 +1,90 @@
+{
+  "configuration": {
+    "reactor": {
+      "Nz": 64,
+      "Nr": 8,
+      "radial_stretch_power": 1.0,
+      "length_m": 0.25,
+      "diameter_m": 0.025,
+      "bed_porosity": 0.4,
+      "particle_diameter_m": 0.003
+    },
+    "feed": {
+      "pressure_bar": 10.0,
+      "temperature_K": 573.15,
+      "total_molar_flow_mol_s": 0.04713,
+      "mole_fractions": {
+        "CO2": 0.2,
+        "H2": 0.8,
+        "CH4": 0.0,
+        "H2O": 0.0,
+        "N2": 0.0
+      }
+    },
+    "cooling": {
+      "temperature_K": 430.0,
+      "wall_heat_transfer_W_m2_K": 236.6
+    },
+    "pellet": {
+      "shells": 6,
+      "film_mass_transfer": false,
+      "effective_diffusivity_m2_s": 1e-07,
+      "gas_solid_mass_transfer_m_s": 0.002
+    },
+    "thermal": {
+      "initial_solid_temperature_K": 573.15,
+      "gas_solid_heat_transfer_W_m3_K": 100000.0
+    },
+    "kinetics": {
+      "model": "koschany_lhhw",
+      "catalyst_density_kg_m3": 1244.0,
+      "reversible": true,
+      "reference_temperature_K": 555.0,
+      "k_ref_mol_gcat_s_bar": 0.000346,
+      "activation_energy_J_mol": 77500.0,
+      "K_OH_ref_bar_mhalf": 0.5,
+      "K_H2_ref_bar_mhalf": 0.44,
+      "K_mix_ref_bar_mhalf": 0.88,
+      "adsorption_OH_J_mol": 22400.0,
+      "adsorption_H2_J_mol": -6200.0,
+      "adsorption_mix_J_mol": -10000.0
+    },
+    "boundary": {
+      "inlet_flow_mode": "fixed_molar_flow",
+      "outlet_pressure_bar": null
+    },
+    "time": {
+      "t_end_s": 100.0,
+      "outputs": 81,
+      "rtol": 1e-07,
+      "atol": 1e-09,
+      "max_step_s": 1.0,
+      "method": "Radau",
+      "pressure_atol_Pa": 0.0001
+    },
+    "output": {
+      "directory": "/workspace/scratch/7d7b0ea6ee6f/pressure_corrected_100s",
+      "basename": "reactor_2d"
+    },
+    "model": "pseudohomogeneous_2d_integral_thiele",
+    "transport": {
+      "axial_species_diffusivity_m2_s": 2e-05,
+      "radial_species_diffusivity_m2_s": 2e-05,
+      "axial_thermal_conductivity_W_m_K": 0.55,
+      "radial_thermal_conductivity_W_m_K": 0.55
+    }
+  },
+  "nfev": 5496,
+  "njev": 226,
+  "nlu": 878,
+  "seconds": 231.58233298499994,
+  "T_max_final_K": 1064.1030867964566,
+  "CO2_boundary_deficit_final": 0.734720953027823,
+  "min_concentration_mol_m3": -3.560426447854214e-20,
+  "max_radial_pressure_deviation_relative": 1.83359385133432e-07,
+  "flow_closure": "local_eos_vector_ergun_2d",
+  "integration_coordinates": "p_minus_pout, C_CO2, C_CH4, C_H2O, C_N2, T (H2 slot stores pressure)",
+  "max_mass_balance_residual_kg_s": 5.929230630780102e-20,
+  "max_energy_balance_residual_W": 2.4488412353238613e-13,
+  "note": "Approximate integral-Thiele closure, equal fixed Deff, no external film; Wall coefficient is wall-to-coolant; radial conduction is resolved. Local EOS with vector axial/radial quasi-steady Ergun; uniform inlet molar flux; no inertia, constant viscosity. Pressure deviation denotes actual radial variation, not EOS error. Transport coefficients need calibration. Transient boundary deficit includes storage."
+}

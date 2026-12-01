@@ -60,7 +60,7 @@ The following bibliography identifies the literature used for the transient reac
 | Ideal-gas thermochemistry | [9](#mcbride-1993) | [`thermo_nasa.py`](../src/chemistry/thermo_nasa.py), [`species_catalog.py`](../src/chemistry/species_catalog.py): NASA seven-coefficient form for heat capacity, enthalpy and entropy. |
 | Reactor design context | [10](#kiewidt-2015) | Literature background for temperature profiles and heat management; reference configurations are adapted research cases, not verified reproductions. |
 | Literature-inspired screening | [11](#bremer-2020) | [`build_benchmark.py`](../scripts/build_benchmark.py), [`derived_parameters.json`](../configs/derived_parameters.json): screening inputs attributed to Table 3.2 and Appendix A.4. Full matching of transport, pellet and boundary closures has not been demonstrated. |
-| Optional experimental/CFD benchmark | [12](#zhang-2020) | [`zhang2020_detailed_validation.py`](../src/validation/zhang2020_detailed_validation.py), [`kinetics_methanation.py`](../src/chemistry/kinetics_methanation.py): separate historical validation pathways. External extracted and digitized data are not distributed; the current primary transient models do not use these legacy rate variants. |
+| Optional experimental/CFD benchmark | [12](#zhang-2020) | [`zhang2020_detailed_validation.py`](../src/validation/zhang2020_detailed_validation.py), [`kinetics_methanation.py`](../src/chemistry/kinetics_methanation.py): separate historical validation pathways. External extracted and digitized data are retained in this working copy; the current primary transient models do not use these legacy rate variants. |
 
 ## Correlation conventions and limitations
 

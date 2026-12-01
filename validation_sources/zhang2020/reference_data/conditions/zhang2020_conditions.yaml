@@ -1,0 +1,74 @@
+source: Zhang et al. 2020, uploaded PDF zhang2020.pdf
+paper_focus: Effect of wall boundary conditions on fixed-bed catalytic CO2 methanation; compares Model A/B/C thermal boundary representations.
+experimental_reactor_and_operation:
+  reactor_length_m: 2.0
+  catalyst_bed_length_m: 1.5
+  reactor_tube_inner_diameter_mm: 28.0
+  reactor_tube_wall_thickness_mm: 3.0
+  catalyst_shape: cylindrical particles, 3 mm diameter x 3 mm height
+  catalyst: Ni/ZrO2
+  Ni_loading_wt_percent: 34.4
+  feed_ratio_H2_to_CO2: 4.0
+  N2_fraction_of_total_volume_flow_percent: 5.0
+  inferred_inlet_mole_fractions_if_only_H2_CO2_N2:
+    H2: 0.76
+    CO2: 0.19
+    N2: 0.05
+  GHSV_h_inv: 3248
+  gauge_pressure_MPa: 0.5
+simulation_conditions:
+  absolute_pressure_MPa: 0.6
+  inlet_temperature_K: 473
+  initial_temperature_K: 473
+  wall_or_coolant_temperature_K: 473
+  radial_model_domain_m: 0.03
+  axial_bed_domain_m: 1.5
+  note: The authors simulate a 30 mm radial computational region including catalyst/tube/coolant representation; the catalyst bed itself corresponds to the 28 mm tube inner diameter.
+exact_extracted_parameters_table_1:
+  materials:
+    coolant:
+      material: Barrel Thermo 400
+      density_kg_m3: 920
+      thermal_conductivity_W_m_K: 0.114
+      heat_capacity_J_kg_K: 2176
+    reactor_tube:
+      material: SUS-316
+      density_kg_m3: 8030
+      thermal_conductivity_W_m_K: 16.3
+      heat_capacity_J_kg_K: 500
+    catalyst_bed:
+      material: Ni/ZrO2
+      density_kg_m3: 1650
+      thermal_conductivity_W_m_K: 1.4
+      heat_capacity_J_kg_K: 698
+      bed_porosity_epsilon: 0.481
+      catalyst_particle_diameter_mm: 3.4
+model_definitions:
+  Model_A:
+    domains: catalyst_bed + reactor_tube + coolant
+    feature: separate gas/solid energy balance in catalyst bed plus conjugate wall/coolant heat transfer.
+    kinetic_scaling_used_by_authors: original reaction rate was multiplied by 1/8 to fit experimental reactor because raw model was calibrated for a microchannel reactor.
+  Model_B:
+    domains: catalyst_bed + reactor_tube + coolant
+    feature: originally no radial distribution; to compare boundary models, catalyst-bed reaction rate was treated as Model A and gas temperature in kinetic model was fixed to 623 K.
+  Model_C:
+    domains: catalyst_bed only
+    feature: reactor tube/coolant omitted; wall cooling represented by q_W = h_W * (T_wall - T_c). Reaction-rate magnitude was multiplied by 1/40 in the figure comparison.
+reported_results_and_graph_anchors:
+  Fig6_central_axis_temperature:
+    experimental_peak_temperature_K: 873
+    Model_A_catalyst_peak_temperature_K: 890
+    Model_A_peak_z_m_approx: 0.1
+    Model_A_gas_catalyst_temperature_difference_at_peak_K: 80
+    Model_B_and_C_temperature_range_note: Both range from about 473 K to about 1400 K when compared under the stated reaction-rate setup.
+  Fig7_radial_temperature_at_z_0p1m:
+    Model_A_center_to_edge_temperature_difference_K: 432
+    Model_A_edge_temperature_K: 473
+    authors_interpretation: side-wall condition in Model A is close to experimental cooling because the side boundary is fixed near coolant temperature through explicit tube/coolant coupling.
+  Fig11_conversion:
+    Model_A_final_carbon_conversion_percent: 98.7
+  Fig12_adiabatic_sidewall:
+    final_carbon_conversion_percent: 99.1
+    maximum_radial_temperature_gradient_K: 705.7
+implementation_warning_for_your_code: >
+  This paper is a direct warning that replacing the tube/coolant region by a naive boundary can change radial gradients and hotspot behavior. For a 2D solver with strong near-inlet gradients, use explicit tube/coolant coupling or a calibrated Robin wall, and never impose a zero-gradient radial wall for a cooled-tube benchmark.

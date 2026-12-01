@@ -52,3 +52,14 @@ Existing output is not overwritten unless `--overwrite` is specified. Earlier co
 ## Output and reproducibility
 
 The transient main workflows write NPZ arrays, JSON summaries, Excel numeric histories/profiles and PNG plots. Each JSON summary includes the resolved configuration and runtime diagnostics. NPZ files can be read using `numpy.load(path, allow_pickle=False)`. For comparisons, preserve the case input, software version, grid, integration settings, and transport closures. Use independent convergence checks before drawing physical conclusions.
+
+## Where to change the single-temperature models
+
+| Change | Module |
+|---|---|
+| Select the active dimension and resolve its configuration profile | `src/workflows/pseudohomogeneous.py` |
+| Change shared configuration checks, initial composition or reaction sources | `src/workflows/pseudohomogeneous_common.py` |
+| Change integration coordinates, Jacobian options or time stepping | `src/pseudohomogeneous/integration.py` |
+| Add a derived quantity or check a mass or energy balance | `src/pseudohomogeneous/diagnostics.py` |
+| Change the NPZ, JSON or workbook export | `src/pseudohomogeneous/outputs.py` |
+| Edit the figures produced by a single simulation | `src/pseudohomogeneous/plots.py` |

@@ -1,0 +1,31 @@
+source: Zhang et al. (2020), extracted Table 1 + reactor description
+
+reactor_geometry:
+  reactor_length_m: 2.0
+  catalyst_bed_length_m: 1.5
+  reactor_tube_inner_diameter_mm: 28.0
+  reactor_tube_wall_thickness_mm: 3.0
+  catalyst_particle_diameter_mm: 3.4
+  catalyst_shape: cylindrical, 3 mm x 3 mm nominal
+
+bed_properties:
+  catalyst_material: Ni/ZrO2
+  Ni_loading_wt_percent: 34.4
+  bed_porosity: 0.481
+
+materials:
+  coolant:
+    material: Barrel Thermo 400
+    density_kg_m3: 920
+    thermal_conductivity_W_m_K: 0.114
+    heat_capacity_J_kg_K: 2176
+  reactor_tube:
+    material: SUS-316
+    density_kg_m3: 8030
+    thermal_conductivity_W_m_K: 16.3
+    heat_capacity_J_kg_K: 500
+  catalyst_bed:
+    material: Ni/ZrO2
+    density_kg_m3: 1650
+    thermal_conductivity_W_m_K: 1.4
+    heat_capacity_J_kg_K: 698

@@ -1,0 +1,53 @@
+{
+  "name": "zhang2020",
+  "description": "Zhang et al. (2020) fixed-bed methanation benchmark organized as inputs, geometry, outputs, and digitized figure-value datasets.",
+  "reference_data": {
+    "inputs": {
+      "operating_inputs_yaml": "reference_data/inputs/zhang2020_operating_inputs.yaml",
+      "inlet_gas_properties_csv": "reference_data/inputs/zhang2020_inlet_gas_properties.csv",
+      "conditions_yaml": "reference_data/conditions/zhang2020_conditions.yaml"
+    },
+    "geometry": {
+      "reactor_geometry_and_materials_yaml": "reference_data/geometry/zhang2020_reactor_geometry_and_materials.yaml"
+    },
+    "outputs": {
+      "inlet_outlet_gas_properties_csv": "reference_data/outputs/zhang2020_inlet_outlet_gas_properties.csv"
+    },
+    "digitized_graphs": {
+      "axis_metadata_json": "reference_data/digitized_graphs/axis_metadata.json",
+      "fig6_axial_temperature_csv": "reference_data/digitized_graphs/zhang2020_fig6_central_axis_temperature_values.csv"
+    },
+    "kinetics": {
+      "kinetics_yaml": "reference_data/kinetics/kinetic_models.yaml",
+      "kinetics_python": "reference_data/kinetics/reaction_rate_models.py"
+    }
+  },
+  "model_cases": {
+    "MODEL_A": {
+      "kinetics_model_name": "zhang_a",
+      "zhang_apply_author_scaling": true,
+      "zhang_temperature_override_K": null
+    },
+    "MODEL_B": {
+      "kinetics_model_name": "zhang_b",
+      "zhang_apply_author_scaling": true,
+      "zhang_temperature_override_K": 623.0
+    },
+    "MODEL_C": {
+      "kinetics_model_name": "zhang_c",
+      "zhang_apply_author_scaling": true,
+      "zhang_temperature_override_K": 623.0
+    }
+  },
+  "paper_data": {
+    "axial_csv": "reference_data/digitized_graphs/zhang2020_fig6_central_axis_temperature_values.csv",
+    "radial_peak_csv": null,
+    "radial_outlet_csv": null
+  },
+  "generated_outputs": {
+    "axial_profile_validation_pattern": "generated/axial_profiles/model_*_axial_profile_validation.csv",
+    "global_summary_csv": "generated/global/zhang2020_model_global_summary.csv",
+    "outlet_vs_experiment_csv": "generated/global/zhang2020_outlet_experimental_vs_simulation.csv",
+    "validation_plot_pattern": "generated/plots/model_*_axial_validation.png"
+  }
+}
