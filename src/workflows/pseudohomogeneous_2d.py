@@ -30,11 +30,8 @@ def read_config(source):
     nr = cfg['reactor']['Nr']
     if type(nr) is not int or not 2 <= nr <= 256:
         raise ValueError('2D requires integer Nr in [2,256]')
-    if cfg.get('axial_thermal_conductivity_model', 'scaled') != 'scaled':
-        raise ValueError('2D axial conductivity currently supports only the scaled closure')
-    cfg.pop('axial_thermal_conductivity_model', None)
-    if cfg.get('axial_dispersion_model', 'scaled') != 'scaled':
-        raise ValueError('2D axial dispersion currently supports only the scaled closure')
+    cfg.setdefault('axial_thermal_conductivity_model', 'specchia')
+    cfg.setdefault('axial_dispersion_model', 'edwards_richardson')
     transport = cfg.pop('transport')
     keys = {'axial_species_diffusivity_m2_s', 'radial_species_diffusivity_m2_s',
             'axial_thermal_conductivity_W_m_K', 'radial_thermal_conductivity_W_m_K'}
@@ -72,6 +69,8 @@ class PseudoHomogeneous2DRHS(LocalTransportMixin, IntegralThieleRHS):
 def build(config):
     cfg=read_config(config)
     cfg, model, operator = build_common(cfg, PseudoHomogeneous2DRHS)
+    operator.axial_dispersion_model = cfg['axial_dispersion_model']
+    operator.axial_thermal_conductivity_model = cfg['axial_thermal_conductivity_model']
     return cfg, model, operator
 
 

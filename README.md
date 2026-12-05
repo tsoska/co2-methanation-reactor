@@ -13,10 +13,10 @@ The principal quantities of interest are temperature evolution, local hot spots,
 - Transient pseudo-homogeneous 1D and axisymmetric 2D models, with common gas/solid temperature in each cell.
 - Conservative finite-volume balances for five gas species and energy, coupled with quasi-steady Ergun flow and ideal-gas thermodynamics.
 - Reversible Koschany LHHW kinetics and an approximate integral-Thiele pellet effectiveness factor.
-- Local gas properties, an Edwards–Richardson option for 1D axial species dispersion, and a Specchia-type axial thermal conductivity closure in the 1D model.
+- Local gas properties, Edwards–Richardson axial species dispersion and Specchia axial thermal conductivity in both dimensions.
 - Numerical verification, grid studies and a separate exploratory 1D two-temperature comparison.
 
-The default 1D and 2D workflows use different axial heat-transport closures. An explicit scaled-conductivity option in 1D permits matched-closure verification and comparisons.
+The 2D workflow defaults to Edwards–Richardson and Specchia using the local axial velocity at each radius. Set either `axial_dispersion_model` or `axial_thermal_conductivity_model` to `scaled` to reproduce its former closure.
 
 ## Quick start
 

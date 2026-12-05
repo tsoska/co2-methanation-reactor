@@ -162,7 +162,7 @@ class LocalTransportMixin:
 
     def _transport_fluxes(self,c,vel):
         adv=self._convective_flux(c,vel);dax=np.zeros_like(adv)
-        dax[:,1:-1]=self.eps*self.dax*(.5*(self.flow.d_ratio[:-1]+self.flow.d_ratio[1:]))*(c[:,:-1]-c[:,1:])/self.dz
+        dax[:,1:-1]=self.eps*self._axial_dispersion_faces(vel)*(c[:,:-1]-c[:,1:])/self.dz
         ur=self.last_flow_snapshot.radial_face_velocity_m_s
         rad_adv=np.zeros((self.ns,self.nz,self.nr+1),dtype=c.dtype)
         rad_adv[:,:,1:-1]=ur[None,:,1:-1]*np.where(ur[None,:,1:-1].real>=0,c[:,:,:-1],c[:,:,1:])
@@ -211,10 +211,13 @@ class LocalTransportMixin:
         hflux_r=np.sum(h_up*self.radial_advective_flux+hrad*self.radial_diffusive_flux,axis=0)
 
         # Positive axial flux points downstream, positive radial points outward.
+        h,cp=self.thermo(t)
+        stagnant, dispersive = self.axial_conductivities(c, cp, snap.face_velocity_m_s)
+        k_ax = stagnant + dispersive
         qcond_z=np.zeros_like(hflux_z)
         if self.flow.inlet_flow_mode != 'fixed_molar_flow':
-            qcond_z[0]=2*self.lax*(self.frozen.inlet_temperature_K-t[0])/self.dz
-        qcond_z[1:-1]=self.lax*(.5*(self.flow.k_ratio[:-1]+self.flow.k_ratio[1:]))*(t[:-1]-t[1:])/self.dz
+            qcond_z[0]=2*k_ax[0]*(self.frozen.inlet_temperature_K-t[0])/self.dz
+        qcond_z[1:-1]=(.5*(k_ax[:-1]+k_ax[1:]))*(t[:-1]-t[1:])/self.dz
         f=(self.r_edges[1:-1]-self.r[:-1])/self.radial_center_distances
         qcond_r=np.zeros_like(hflux_r)
         qcond_r[:,1:-1]=self.lr*((1-f)*self.flow.k_ratio[:,:-1]+f*self.flow.k_ratio[:,1:])*(t[:,:-1]-t[:,1:])/self.radial_center_distances
@@ -222,7 +225,6 @@ class LocalTransportMixin:
         qwall=np.zeros_like(t)
         qwall[:,-1]=(self.hwall / (1+self.hwall*self.wall_center_distance/(self.lr*self.flow.k_ratio[:,-1])))*self.wall_av*(self.twall-t[:,-1])
         energy_rhs=self._divergence(hflux_z+qcond_z,hflux_r+qcond_r)+qwall
-        h,cp=self.thermo(t)
         u=h-RGAS*t[None,:,:]
         heat_capacity=self.solid_storage(t)+self.eps*np.sum(np.maximum(c,0.0)*(cp-RGAS),axis=0)
         if np.any(heat_capacity<=0):

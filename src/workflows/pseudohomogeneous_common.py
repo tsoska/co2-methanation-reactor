@@ -98,6 +98,19 @@ def validate_common(cfg):
 
 
 class IntegralThieleRHS(EnthalpyErgunEOSSpatialRHS):
+    axial_dispersion_model = 'scaled'
+
+    def _axial_dispersion_faces(self, vel):
+        if self.axial_dispersion_model == 'scaled':
+            return super()._axial_dispersion_faces(vel)
+        molecular = self.flow.transport.reference[2] * self.flow.d_ratio
+        molecular_face = 0.5 * (molecular[:-1] + molecular[1:])
+        # Edwards and Richardson (1968), doi:10.1016/0009-2509(68)87056-3.
+        # Interstitial velocity; the conservative flux separately includes voidage.
+        speed = vel[1:-1].reshape(self.nz - 1, -1)
+        speed_length = np.where(speed.real >= 0, speed, -speed) * self.d_particle / self.eps
+        return 0.73 * molecular_face + 0.5 * speed_length**2 / (speed_length + 9.7 * molecular_face)
+
     def __init__(self, model, rate_function=None, initial_mole_fractions=None):
         settings = model.inputs.grid.transient_mol
         super().__init__(model, outlet_pressure_Pa=settings.outlet_pressure_Pa)

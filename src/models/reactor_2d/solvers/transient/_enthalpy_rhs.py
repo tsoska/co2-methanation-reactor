@@ -136,7 +136,7 @@ class EnthalpyErgunEOSSpatialRHS(ErgunEOSSpatialRHS):
         k_gas = self.flow.transport.reference[1] * self.flow.k_ratio
 
 
-        u_cell = (0.5 * (u_face[:-1] + u_face[1:]))[:, None]
+        u_cell = (0.5 * (u_face[:-1] + u_face[1:])).reshape(self.nz, -1)
 
         # Specchia et al. (1980), doi:10.1080/00986448008935916.
         k_static = k_gas * (
@@ -145,7 +145,7 @@ class EnthalpyErgunEOSSpatialRHS(ErgunEOSSpatialRHS):
             / (0.312 * self.eps**2.32 + (2.0 / 3.0) * k_gas / self.k_pellet)
         )
         k_dispersion = (
-            rho_cp_gas * np.abs(u_cell) * self.d_particle
+            rho_cp_gas * np.where(u_cell.real >= 0, u_cell, -u_cell) * self.d_particle
             / (2.0 * (1.0 + 19.4 * (self.d_particle / self.d_tube)**2))
         )
         return k_static, k_dispersion

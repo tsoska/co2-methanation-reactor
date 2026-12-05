@@ -21,8 +21,8 @@ class TestPseudo2D(unittest.TestCase):
         # Dimensional reduction requires the same constitutive laws, not
         # simply the same nominal geometry and inlet conditions.
         one['transport']={k:v for k,v in cfg['transport'].items() if k.startswith('axial_')}
-        one['axial_dispersion_model']='scaled'
-        one['axial_thermal_conductivity_model']='scaled' 
+        one['axial_dispersion_model']='edwards_richardson'
+        one['axial_thermal_conductivity_model']='specchia' 
         one['model']='pseudohomogeneous_1d_integral_thiele'
         _,m1,o1=build_1d(one)
         c1,t1=o1.initial_fields()
