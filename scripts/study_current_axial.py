@@ -1,4 +1,4 @@
-"""Run from project root: uv run python study_current_axial.py"""
+"""Run from project root: uv run python -m scripts.study_current_axial"""
 import csv
 import json
 from pathlib import Path

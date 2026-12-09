@@ -1,14 +1,14 @@
 # Axial transport sensitivity at 430 K
 
-Extract into the current methanation_reactor folder containing pyproject.toml.
+Run from the repository root containing pyproject.toml.
 The scripts import the existing 1D solver. Use PowerShell from that folder.
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS = "1"
 $env:OMP_NUM_THREADS = "1"
-uv run python study_current_axial.py
-uv run python summarize_current_axial.py
-uv run python plot_current_axial.py
+uv run python -m scripts.study_current_axial
+uv run python -m scripts.summarize_current_axial
+uv run python -m scripts.plot_current_axial
 ```
 
 The reference uses configs/reference_430K.json. The driver extends the end

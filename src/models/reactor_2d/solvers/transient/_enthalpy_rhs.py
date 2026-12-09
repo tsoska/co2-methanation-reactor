@@ -20,6 +20,7 @@ from __future__ import annotations
 import numpy as np
 
 from .....chemistry import RGAS
+from .....physics.transport.axial_transport import specchia_conductivities
 from ._ergun_rhs import ErgunEOSSpatialRHS
 from ._state import pack_state, unpack_state
 
@@ -75,6 +76,9 @@ class EnthalpyErgunEOSSpatialRHS(ErgunEOSSpatialRHS):
     def _axial_dispersion_faces(self, vel):
         return self.dax * 0.5 * (self.flow.d_ratio[:-1] + self.flow.d_ratio[1:])
 
+    def _axial_dispersion_flux(self, c, vel):
+        return self.eps * self._axial_dispersion_faces(vel) * (c[:, :-1] - c[:, 1:]) / self.dz
+
     def _transport_fluxes(self, c, vel):
         """Species molar fluxes across axial/radial FV faces [mol/m2/s]."""
         adv = self._convective_flux(c,vel)
@@ -87,7 +91,7 @@ class EnthalpyErgunEOSSpatialRHS(ErgunEOSSpatialRHS):
             dax[:,0,:] = 0.
         else:
             dax[:,0,:]=2*self.eps*self.dax*(cin-c[:,0,:])/self.dz
-        dax[:,1:-1,:]=self.eps*self._axial_dispersion_faces(vel)*(c[:,:-1,:]-c[:,1:,:])/self.dz
+        dax[:,1:-1,:]=self._axial_dispersion_flux(c, vel)
         # outlet Neumann, so no axial diffusive flux there
         f=(self.r_edges[1:-1]-self.r[:-1])/self.radial_center_distances
         rad = np.zeros((self.ns,self.nz,self.nr+1))
@@ -134,21 +138,11 @@ class EnthalpyErgunEOSSpatialRHS(ErgunEOSSpatialRHS):
             return self.lax * self.flow.k_ratio, np.zeros_like(c[0])
         rho_cp_gas = np.sum(np.maximum(c, 0.0) * cp, axis=0)
         k_gas = self.flow.transport.reference[1] * self.flow.k_ratio
-
-
         u_cell = (0.5 * (u_face[:-1] + u_face[1:])).reshape(self.nz, -1)
-
-        # Specchia et al. (1980), doi:10.1080/00986448008935916.
-        k_static = k_gas * (
-            self.eps
-            + (1.0 - self.eps)
-            / (0.312 * self.eps**2.32 + (2.0 / 3.0) * k_gas / self.k_pellet)
+        return specchia_conductivities(
+            k_gas, self.k_pellet, rho_cp_gas, u_cell,
+            self.d_particle, self.d_tube, self.eps,
         )
-        k_dispersion = (
-            rho_cp_gas * np.where(u_cell.real >= 0, u_cell, -u_cell) * self.d_particle
-            / (2.0 * (1.0 + 19.4 * (self.d_particle / self.d_tube)**2))
-        )
-        return k_static, k_dispersion
 
     def terms(self, c, t):
         """Compute conservative species RHS, internal-energy flux RHS, local thermo.

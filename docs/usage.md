@@ -34,7 +34,7 @@ The following sequence uses the same 300 s configuration for both thermal models
 ```bash
 uv run python run_project.py simulate-1d --config configs/reference_430K_wakao.json --output-dir results/comparison_430K
 uv run python -m scripts.compare_thermal_1d --config configs/reference_430K_wakao.json --output results/comparison_430K/heterogeneous_430K.npz
-uv run python -m scripts.plot_comparison
+uv run python -m scripts.plot_thermal_comparison_1d
 ```
 
 The full 300 s thermal comparison has not been repeated for the current revision.
@@ -63,3 +63,9 @@ The transient main workflows write NPZ arrays, JSON summaries, Excel numeric his
 | Add a derived quantity or check a mass or energy balance | `src/pseudohomogeneous/diagnostics.py` |
 | Change the NPZ, JSON or workbook export | `src/pseudohomogeneous/outputs.py` |
 | Edit the figures produced by a single simulation | `src/pseudohomogeneous/plots.py` |
+
+Run the 430 K Edwards–Richardson reference case with:
+
+```powershell
+uv run python run_project.py simulate-1d --config configs/reference_430K.json --output-dir results/specchia_edwards
+```

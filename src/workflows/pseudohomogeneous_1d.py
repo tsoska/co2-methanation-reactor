@@ -11,8 +11,9 @@ from src.pseudohomogeneous.plots import plot_1d
 from src.postprocessing.excel_export import write_numeric_workbook
 
 
+from src.pseudohomogeneous.operator import IntegralThieleRHS
 from src.workflows.pseudohomogeneous_common import (
-    IntegralThieleRHS, build_common, load_input, output_times, validate_common,
+    build_common, load_input, output_times, validate_common,
     validate_initial_composition,
 )
 

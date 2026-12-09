@@ -55,6 +55,20 @@ class TestPseudo2D(unittest.TestCase):
             self.assertGreater(np.ptp(a['T_K'][-1,-1]),0)
             self.assertTrue(np.all((a['eta']>=0)&(a['eta']<=1)))
 
+    def test_axial_dispersion_uses_mole_fractions(self):
+        _, _, op = build(self.config())
+        c, t = op.initial_fields()
+        t *= np.linspace(1., 1.5, op.nz)[:, None]
+        c /= np.linspace(1., 1.5, op.nz)[None, :, None]
+        def flux():
+            op.last_flow_snapshot = op.flow.snapshot(c, t)
+            return op._transport_fluxes(c, op.last_flow_snapshot.face_velocity_m_s)[1]
+        np.testing.assert_allclose(flux(), 0., atol=1e-12)
+        c[0, 0] *= 0.8
+        j = flux()
+        self.assertGreater(np.max(np.abs(j)), 1e-10)
+        np.testing.assert_allclose(j.sum(axis=0), 0., atol=1e-12)
+
     def test_invalid_modes(self):
         for key,value in [('Nr',1),('Nr',2.5)]:
             cfg=self.config();cfg['reactor'][key]=value

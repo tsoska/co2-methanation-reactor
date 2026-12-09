@@ -1,4 +1,4 @@
-"""Shared configuration, construction and physics for integral-Thiele reactors."""
+"""Shared configuration and construction for integral-Thiele reactors."""
 from dataclasses import replace
 import copy
 import json
@@ -6,8 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.models.reactor_2d.solvers.transient._enthalpy_rhs import EnthalpyErgunEOSSpatialRHS
-from src.models.reactor_2d.solvers.transient._pellet_integral import IntegralThiele
+from src.pseudohomogeneous.operator import IntegralThieleRHS  # Preserve the existing import path.
 from src.workflows.reactor_factory import build_reactor, options_from_config
 from src.workflows.transient_simulation import read_config as read_legacy_config
 
@@ -95,46 +94,6 @@ def validate_common(cfg):
     if koschany is not None: cfg['kinetics'] = koschany
     if initial is not None: cfg['initial_mole_fractions']=initial
     return cfg
-
-
-class IntegralThieleRHS(EnthalpyErgunEOSSpatialRHS):
-    axial_dispersion_model = 'scaled'
-
-    def _axial_dispersion_faces(self, vel):
-        if self.axial_dispersion_model == 'scaled':
-            return super()._axial_dispersion_faces(vel)
-        molecular = self.flow.transport.reference[2] * self.flow.d_ratio
-        molecular_face = 0.5 * (molecular[:-1] + molecular[1:])
-        # Edwards and Richardson (1968), doi:10.1016/0009-2509(68)87056-3.
-        # Interstitial velocity; the conservative flux separately includes voidage.
-        speed = vel[1:-1].reshape(self.nz - 1, -1)
-        speed_length = np.where(speed.real >= 0, speed, -speed) * self.d_particle / self.eps
-        return 0.73 * molecular_face + 0.5 * speed_length**2 / (speed_length + 9.7 * molecular_face)
-
-    def __init__(self, model, rate_function=None, initial_mole_fractions=None):
-        settings = model.inputs.grid.transient_mol
-        super().__init__(model, outlet_pressure_Pa=settings.outlet_pressure_Pa)
-        self.pellet = IntegralThiele(model, settings.pellet_effective_diffusivity_m2_s,
-                                     rate_function=rate_function)
-        self.initial_mole_fractions = initial_mole_fractions
-
-    def initial_fields(self):
-        c,t=super().initial_fields()
-        if self.initial_mole_fractions is not None:
-            x=np.array([self.initial_mole_fractions[k] for k in self.model.species_order])
-            if np.array_equal(x,self.flow.xin): return c,t
-            # Preserve the same total concentration and hence P(z),T(z).
-            c=x[:,None,None]*c.sum(axis=0)[None,:,:]
-        return c,t
-
-    def reaction_sources(self,c,temp,pressure_by_z=None):
-        if not self.reaction_enabled:
-            return np.zeros_like(c),np.zeros_like(temp)
-        rates,self.last_eta,self.last_phi,self.last_intrinsic = self.pellet.evaluate(c,temp)
-        self.last_rate_mol_m3_s=rates
-        sources=(1-self.eps)*self.model.stoichiometric_vector[:,None,None]*rates[None,:,:]
-        # Formation energies are already included in the conservative U balance.
-        return sources,np.zeros_like(temp)
 
 
 def build_common(cfg, operator_type):

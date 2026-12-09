@@ -6,7 +6,7 @@ an algebraic projection onto a prescribed pressure. H2 balance is retained.
 """
 import numpy as np
 from src.chemistry import RGAS
-from src.workflows.pressure_flow_2d import LocalTransportMixin
+from src.workflows.balances_2d import LocalTransportMixin
 
 class PressureCoordinates(LocalTransportMixin):
     def __init__(self,op):

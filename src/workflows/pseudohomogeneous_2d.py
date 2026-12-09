@@ -8,8 +8,9 @@ from src.pseudohomogeneous.outputs import write_outputs
 from src.pseudohomogeneous.plots import plot_2d as plot_results
 
 
+from src.pseudohomogeneous.operator import IntegralThieleRHS
 from src.workflows.pseudohomogeneous_common import (
-    IntegralThieleRHS, build_common, load_input, output_times, validate_common,
+    build_common, load_input, output_times, validate_common,
     validate_initial_composition,
 )
 
@@ -55,7 +56,8 @@ def read_config(source):
     return cfg
 
 
-from src.workflows.pressure_flow_2d import LocalPressureFlow, LocalTransportMixin
+from src.workflows.balances_2d import LocalTransportMixin
+from src.workflows.pressure_flow_2d import LocalPressureFlow
 
 
 class PseudoHomogeneous2DRHS(LocalTransportMixin, IntegralThieleRHS):
